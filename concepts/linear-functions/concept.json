@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "id": "math.functions.linear-functions",
+  "title": "Linear Functions",
+  "domain": "mathematics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.algebra.linear-equations"
+  ],
+  "learning_objectives": [
+    "Define a real linear (affine) function f(x) = m x + b and interpret slope m as constant rate of change and b as y-intercept.",
+    "Distinguish school-algebra affine functions (b != 0) from strict linear maps (b = 0) satisfying additivity and homogeneity.",
+    "Construct linear functions from two points or point-slope data, and identify horizontal, vertical (non-function), parallel, and perpendicular lines.",
+    "Analyze linear compositions, inverses (for m != 0), and quantitative break-even models."
+  ],
+  "assumptions": [
+    "Domain and codomain are the real numbers R unless restricted by a modeling context.",
+    "Parameters m and b are finite real constants.",
+    "Invertibility requires nonzero slope m != 0; vertical lines x = c are relations rather than functions of x.",
+    "Equal x values do not determine a unique affine function; exact b = 0 is required for strict linearity. Computational inputs are interpreted as binary64."
+  ],
+  "equations": [
+    {
+      "latex": "f(x) = m x + b, \\quad m = \\frac{f(x_2) - f(x_1)}{x_2 - x_1} \\; (x_2 \\neq x_1)",
+      "symbols": [
+        {
+          "symbol": "x",
+          "meaning": "independent real variable",
+          "unit": "1"
+        },
+        {
+          "symbol": "f(x)",
+          "meaning": "dependent function value",
+          "unit": "1"
+        },
+        {
+          "symbol": "m",
+          "meaning": "constant slope (rate of change)",
+          "unit": "1"
+        },
+        {
+          "symbol": "b",
+          "meaning": "y-intercept f(0)",
+          "unit": "1"
+        },
+        {
+          "symbol": "x_1,x_2",
+          "meaning": "distinct input coordinates",
+          "unit": "1"
+        }
+      ]
+    },
+    {
+      "latex": "f^{-1}(y) = \\frac{y - b}{m} \\; (m \\neq 0), \\quad m_1 m_2 = -1 \\; (\\text{perpendicular non-vertical lines})",
+      "symbols": [
+        {
+          "symbol": "f^{-1}",
+          "meaning": "inverse linear function",
+          "unit": "1"
+        },
+        {
+          "symbol": "y",
+          "meaning": "output value mapped back to input",
+          "unit": "1"
+        },
+        {
+          "symbol": "m_1",
+          "meaning": "slope of first non-vertical line",
+          "unit": "1"
+        },
+        {
+          "symbol": "m_2",
+          "meaning": "slope of perpendicular line",
+          "unit": "1"
+        },
+        {
+          "symbol": "m",
+          "meaning": "nonzero affine slope",
+          "unit": "1"
+        },
+        {
+          "symbol": "b",
+          "meaning": "vertical intercept",
+          "unit": "1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "abramson2021algtrig",
+    "axler2024ladr",
+    "leinhardt1990functions",
+    "ieee754_2019",
+    "goldberg1991float"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Covers scalar functions f: R -> R; multivariate affine maps and least-squares regression are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

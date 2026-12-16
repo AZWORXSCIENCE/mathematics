@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "id": "math.calculus.derivative-intro",
+  "title": "Introduction to Derivatives",
+  "domain": "mathematics",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.algebra.linear-equations",
+    "math.functions.linear-functions",
+    "math.trigonometry.right-triangles"
+  ],
+  "learning_objectives": [
+    "Define the derivative f'(x) as the two-sided limit of the Newton difference quotient and interpret it geometrically as tangent-line slope and physically as instantaneous rate of change.",
+    "Prove that differentiability implies continuity and demonstrate non-differentiability at corners, cusps, discontinuities, and vertical tangents.",
+    "Derive and apply the linearity, power, product, quotient, and chain differentiation rules to algebraic and elementary transcendental functions.",
+    "Quantify the trade-off between Taylor truncation error and IEEE 754 subtractive cancellation when approximating derivatives with finite differences."
+  ],
+  "assumptions": [
+    "Function f is real-valued and defined on an open neighborhood containing the evaluation point x.",
+    "The derivative f'(x) exists if and only if the two-sided limit of  (f(x+h) - f(x))/h as h -> 0 exists and is finite.",
+    "Central difference has O(h^2) error for sufficiently smooth f (C^3 locally); a symmetric corner may appear to have zero slope. One-sided comparisons are diagnostics only."
+  ],
+  "equations": [
+    {
+      "latex": "f'(x) = \\frac{df}{dx} = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}",
+      "symbols": [
+        {
+          "symbol": "f'(x)",
+          "meaning": "first derivative of f evaluated at x",
+          "unit": "1"
+        },
+        {
+          "symbol": "h",
+          "meaning": "nonzero real increment approaching zero",
+          "unit": "1"
+        },
+        {
+          "symbol": "f",
+          "meaning": "real-valued function",
+          "unit": "1"
+        },
+        {
+          "symbol": "x",
+          "meaning": "evaluation coordinate",
+          "unit": "1"
+        }
+      ]
+    },
+    {
+      "latex": "(fg)' = f'g + fg', \\quad (f \\circ g)'(x) = f'(g(x))\\,g'(x), \\quad f'(x) = \\frac{f(x+h) - f(x-h)}{2h} + O(h^2)",
+      "symbols": [
+        {
+          "symbol": "f, g",
+          "meaning": "differentiable real-valued functions",
+          "unit": "1"
+        },
+        {
+          "symbol": "O(h^2)",
+          "meaning": "second-order Taylor truncation error of central difference",
+          "unit": "1"
+        },
+        {
+          "symbol": "x",
+          "meaning": "evaluation coordinate",
+          "unit": "1"
+        },
+        {
+          "symbol": "h",
+          "meaning": "finite-difference step",
+          "unit": "1"
+        },
+        {
+          "symbol": "f' ,g'",
+          "meaning": "first derivatives of f and g",
+          "unit": "1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "strang2016calc1",
+    "spivak2008calc",
+    "mitocw1801sc",
+    "grabiner1983derivative",
+    "orton1983diff",
+    "ieee754_2019",
+    "goldberg1991float"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Restricted to single-variable real differentiation; partial derivatives, complex differentiation, and weak/distributional derivatives are deferred.",
+      "The formulas assume symmetric real spacing; rounded floating-point samples can differ. Samples and quotient must be finite and x ± h must be distinguishable from x."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

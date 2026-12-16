@@ -1,0 +1,112 @@
+{
+  "concept_id": "math.trigonometry.right-triangles",
+  "floating_point_notes": "Because pi is irrational, float64 math.pi rounds at ~1e-16, leaving residuals math.sin(math.pi) ~ 1.225e-16 and math.cos(math.pi/2) ~ 6.123e-17.",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-14,
+    "rationale": "Accounts for binary64 transcendental library rounding and pi representation residual."
+  },
+  "cases": [
+    {
+      "name": "right_3_4_5",
+      "category": "normal",
+      "function": "trig_ratios_right_triangle",
+      "inputs": {
+        "opposite": 3.0,
+        "adjacent": 4.0
+      },
+      "expected": {
+        "hypotenuse": 5.0,
+        "theta_rad": 0.6435011087932844,
+        "sin": 0.6,
+        "cos": 0.8,
+        "tan": 0.75
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "law_of_cosines_60deg",
+      "category": "normal",
+      "function": "law_of_cosines_side",
+      "inputs": {
+        "a": 7.0,
+        "b": 10.0,
+        "gamma_rad": 1.0471975511965976
+      },
+      "expected": 8.888194417315589,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "law_of_cosines_pythagoras_boundary",
+      "category": "boundary",
+      "function": "law_of_cosines_side",
+      "inputs": {
+        "a": 3.0,
+        "b": 4.0,
+        "gamma_rad": 1.5707963267948966
+      },
+      "expected": 5.0,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "invalid_nonpositive_leg",
+      "category": "invalid",
+      "function": "trig_ratios_right_triangle",
+      "inputs": {
+        "opposite": 0.0,
+        "adjacent": 4.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "invalid_degenerate_angle",
+      "category": "invalid",
+      "function": "law_of_cosines_side",
+      "inputs": {
+        "a": 3.0,
+        "b": 4.0,
+        "gamma_rad": 3.141592653589793
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "regression_near_degenerate_angle",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "law_of_cosines_side",
+      "inputs": {
+        "a": 1.0,
+        "b": 1.0,
+        "gamma_rad": 1e-10
+      },
+      "override_abs_tol": 0.0,
+      "expected": 1e-10
+    },
+    {
+      "name": "regression_large_sides",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "law_of_cosines_side",
+      "inputs": {
+        "a": 3e+155,
+        "b": 4e+155,
+        "gamma_rad": 1.5707963267948966
+      },
+      "expected": 5e+155
+    },
+    {
+      "name": "regression_unrepresentable_side",
+      "category": "invalid",
+      "origin": "engineering-regression",
+      "function": "law_of_cosines_side",
+      "inputs": {
+        "a": 1.7e+308,
+        "b": 1.7e+308,
+        "gamma_rad": 1.5707963267948966
+      },
+      "expected_exception": "ValueError"
+    }
+  ]
+}

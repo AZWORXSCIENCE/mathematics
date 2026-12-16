@@ -1,0 +1,135 @@
+{
+  "concept_id": "math.probability.discrete-intro",
+  "floating_point_notes": "math.fsum reduces summation drift in PMF normalization checks; binomial n is bounded to <= 1000 to prevent integer-to-float64 overflow of math.comb(n, k) (overflows near n > 1029).",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-15,
+    "rationale": "Exact rational (fractions.Fraction) reference solutions compared against IEEE 754 float64."
+  },
+  "cases": [
+    {
+      "name": "bayes_screening_model",
+      "category": "normal",
+      "function": "bayes_posterior",
+      "inputs": {
+        "prior": 0.01,
+        "likelihood": 0.99,
+        "false_positive": 0.05
+      },
+      "expected": 0.16666666666666666,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "binomial_10_6_half",
+      "category": "normal",
+      "function": "binomial_pmf",
+      "inputs": {
+        "n": 10,
+        "k": 6,
+        "p": 0.5
+      },
+      "expected": 0.205078125,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "boundary_deterministic_p0",
+      "category": "boundary",
+      "function": "binomial_pmf",
+      "inputs": {
+        "n": 5,
+        "k": 0,
+        "p": 0.0
+      },
+      "expected": 1.0,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "boundary_valid_pmf",
+      "category": "boundary",
+      "function": "validate_pmf",
+      "inputs": {
+        "probs": [
+          0.2,
+          0.3,
+          0.5
+        ]
+      },
+      "expected": true,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "invalid_zero_evidence_bayes",
+      "category": "invalid",
+      "function": "bayes_posterior",
+      "inputs": {
+        "prior": 0.5,
+        "likelihood": 0.0,
+        "false_positive": 0.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "invalid_negative_prob",
+      "category": "invalid",
+      "function": "validate_pmf",
+      "inputs": {
+        "probs": [
+          -0.1,
+          1.1
+        ]
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "regression_negative_even_within_tolerance",
+      "category": "invalid",
+      "origin": "engineering-regression",
+      "function": "validate_pmf",
+      "inputs": {
+        "probs": [
+          -1e-13,
+          1.0
+        ]
+      },
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "regression_bayes_underflow",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "bayes_posterior",
+      "inputs": {
+        "prior": 1e-200,
+        "likelihood": 1e-200,
+        "false_positive": 0.0
+      },
+      "expected": 1.0
+    },
+    {
+      "name": "regression_binomial_n1000",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "binomial_pmf",
+      "inputs": {
+        "n": 1000,
+        "k": 500,
+        "p": 0.5
+      },
+      "expected": 0.0252250181783608
+    },
+    {
+      "name": "regression_binomial_limit",
+      "category": "invalid",
+      "origin": "engineering-regression",
+      "function": "binomial_pmf",
+      "inputs": {
+        "n": 1001,
+        "k": 500,
+        "p": 0.5
+      },
+      "expected_exception": "ValueError"
+    }
+  ]
+}
