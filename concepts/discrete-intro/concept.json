@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "id": "math.probability.discrete-intro",
+  "title": "Probability",
+  "domain": "mathematics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.algebra.linear-equations"
+  ],
+  "learning_objectives": [
+    "Formulate finite discrete probability spaces (Omega, P) satisfying Kolmogorov's axioms of non-negativity, normalization, and finite additivity.",
+    "Distinguish naive equally-likely counting from general probability mass functions and apply complement and inclusion-exclusion rules.",
+    "Compute conditional probabilities P(A | B), clearly separate statistical independence from mutual exclusivity, and contrast sampling with vs. without replacement.",
+    "Apply the Law of Total Probability, Bayes' theorem, and the binomial distribution to exact inference problems while avoiding conjunction and base-rate fallacies."
+  ],
+  "assumptions": [
+    "Sample space Omega is finite and non-empty (discrete probability scope).",
+    "Every elementary outcome probability satisfies 0 <= P(omega) <= 1 and sum_{omega in Omega} P(omega) = 1.",
+    "Conditional probability P(A | B) is defined strictly for conditioning events with P(B) > 0.",
+    "Binomial trials are independent and identically distributed with constant success probability p in [0, 1].",
+    "Displayed Bayes partition form uses 0 < P(A) < 1 and P(B) > 0 so both conditionals are defined; the code accepts explicitly specified likelihoods at prior endpoints."
+  ],
+  "equations": [
+    {
+      "latex": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B), \\quad P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} \\; (P(B) > 0)",
+      "symbols": [
+        {
+          "symbol": "P(A)",
+          "meaning": "probability of event A in [0, 1]",
+          "unit": "1"
+        },
+        {
+          "symbol": "P(A \\mid B)",
+          "meaning": "conditional probability of A given event B",
+          "unit": "1"
+        },
+        {
+          "symbol": "A,B",
+          "meaning": "events in the finite sample space",
+          "unit": "1"
+        },
+        {
+          "symbol": "P",
+          "meaning": "probability measure",
+          "unit": "1"
+        }
+      ]
+    },
+    {
+      "latex": "P(A \\mid B) = \\frac{P(B \\mid A) P(A)}{P(B \\mid A) P(A) + P(B \\mid A^c) P(A^c)}, \\quad P(X = k) = \\binom{n}{k} p^k (1 - p)^{n-k}",
+      "symbols": [
+        {
+          "symbol": "A^c",
+          "meaning": "complement of event A in sample space Omega",
+          "unit": "1"
+        },
+        {
+          "symbol": "n",
+          "meaning": "number of independent Bernoulli trials",
+          "unit": "1"
+        },
+        {
+          "symbol": "k",
+          "meaning": "number of observed successes (0 <= k <= n)",
+          "unit": "1"
+        },
+        {
+          "symbol": "p",
+          "meaning": "single-trial success probability in [0, 1]",
+          "unit": "1"
+        },
+        {
+          "symbol": "A,B",
+          "meaning": "events with nonzero conditioning probabilities for the displayed Bayes formula",
+          "unit": "1"
+        },
+        {
+          "symbol": "P",
+          "meaning": "probability measure",
+          "unit": "1"
+        },
+        {
+          "symbol": "X",
+          "meaning": "success count random variable",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\binom{n}{k}",
+          "meaning": "number of k-element subsets of n trials",
+          "unit": "1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "kolmogorov1956prob",
+    "blitzstein2019prob",
+    "illowsky2023stats",
+    "mitocw1805",
+    "bayes1763essay",
+    "tversky1983conjunction",
+    "ieee754_2019",
+    "susanto2021matx"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Preserves V1 canonical ID math.probability.discrete-intro; continuous probability density functions, measure-theoretic sigma-algebras, and statistical inference belong to future statistics expansion.",
+      "PMF validation is bounded to 100000 entries and normalization tolerance <=1e-6; binomial n <=1000. Very small final probabilities may round to zero in binary64."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

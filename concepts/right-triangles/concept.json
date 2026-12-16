@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "id": "math.trigonometry.right-triangles",
+  "title": "Trigonometry",
+  "domain": "mathematics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.algebra.linear-equations",
+    "math.functions.linear-functions"
+  ],
+  "learning_objectives": [
+    "Define the six trigonometric ratios (sin, cos, tan, csc, sec, cot) on right triangles and extend them cleanly to arbitrary real angles on the unit circle.",
+    "Derive and verify exact trigonometric values for special angles (0, pi/6, pi/4, pi/3, pi/2) and prove the Pythagorean identity sin^2(theta) + cos^2(theta) = 1.",
+    "Convert fluently between radians (SI coherent unit 1) and degrees, and apply cofunction and periodicity identities.",
+    "Solve oblique triangles using the Law of Cosines and Law of Sines, including diagnosing the SSA ambiguous case."
+  ],
+  "assumptions": [
+    "Triangles reside in flat Euclidean geometry where interior angles sum to pi rad (180 degrees).",
+    "Right-triangle side lengths are strictly positive finite reals; acute angles satisfy 0 < theta < pi/2 rad.",
+    "All computational trigonometric functions accept angles in radians unless explicitly converted from degrees."
+  ],
+  "equations": [
+    {
+      "latex": "\\sin\\theta = \\frac{\\text{opp}}{\\text{hyp}}, \\quad \\cos\\theta = \\frac{\\text{adj}}{\\text{hyp}}, \\quad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} \\; (\\cos\\theta \\neq 0)",
+      "symbols": [
+        {
+          "symbol": "\\theta",
+          "meaning": "plane angle measured in radians",
+          "unit": "rad"
+        },
+        {
+          "symbol": "\\text{opp}",
+          "meaning": "side length opposite angle theta",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\text{adj}",
+          "meaning": "side length adjacent to angle theta",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\text{hyp}",
+          "meaning": "hypotenuse length opposite the right angle",
+          "unit": "1"
+        }
+      ]
+    },
+    {
+      "latex": "\\sin^2\\theta + \\cos^2\\theta = 1, \\quad c^2 = a^2 + b^2 - 2ab\\cos\\gamma, \\quad \\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma}",
+      "symbols": [
+        {
+          "symbol": "a, b, c",
+          "meaning": "side lengths of a Euclidean triangle",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\alpha, \\beta, \\gamma",
+          "meaning": "interior angles opposite sides a, b, c",
+          "unit": "rad"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "angle for unit-circle identity",
+          "unit": "rad"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "abramson2021algtrig",
+    "bipm2026sibrochure",
+    "weber2005trig",
+    "ieee754_2019",
+    "goldberg1991float",
+    "susanto2021matx"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Preserves V1 canonical ID math.trigonometry.right-triangles while bridging to unit-circle functions and oblique triangle laws; spherical and hyperbolic trigonometry are excluded.",
+      "The tangent, secant, cotangent and cosecant have poles; use radians and avoid their singularities. Extremely small ratios can underflow."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

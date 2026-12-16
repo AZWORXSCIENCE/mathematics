@@ -1,0 +1,9 @@
+# Catatan belajar: Linear Equations
+
+Selaras dengan versi sumber bahasa Inggris 0.1.0 (math.algebra.linear-equations). Persamaan linear satu variabel adalah pernyataan kesetaraan aljabar yang dapat disederhanakan ke bentuk baku ax + b = 0, dengan a dan b bilangan real serta pangkat tertinggi variabel x adalah satu bila a tidak nol. Kasus a = 0 termasuk kasus degenerat. Tanda sama dengan (=) bukan sekadar perintah "hitung hasilnya", melainkan simbol timbangan setara: setiap operasi pada ruas kiri (menambah, mengurang, mengali, atau membagi dengan bilangan tak nol) wajib diterapkan persis sama pada ruas kanan agar himpunan penyelesaiannya tetap utuh.
+
+Setiap persamaan ax + b = 0 selalu termasuk dalam tepat satu dari tiga kasus: memiliki satu solusi tunggal x = -b/a saat a \neq 0 (misalnya 3x - 12 = 0 \implies x = 4), tidak memiliki solusi saat a = 0 dan b \neq 0 (kontradiksi seperti 0x + 5 = 0), atau memiliki tak hingga solusi saat a = 0 dan b = 0 (identitas). Pada sistem persamaan linear dua variabel (SPLDV), tiap persamaan dengan koefisien tak nol membentuk garis lurus pada bidang Kartesius; determinan D = a_{11}a_{22} - a_{12}a_{21} membedakan dua garis yang berpotongan di satu titik (D \neq 0), sejajar tanpa titik temu (tak konsisten), atau saling berimpit (tak hingga solusi). Jika sebuah baris berbentuk 0 = c dengan c tidak nol, sistem tidak konsisten; jika semua koefisien nol, kedua ruas kanan harus nol agar semua pasangan menjadi solusi.
+
+Sebagai contoh bertahap, untuk menyelesaikan \frac{2x - 1}{3} + \frac{x + 4}{6} = \frac{5}{2}, kalikan seluruh ruas dengan KPK penyebut (yaitu 6) sehingga pecahan hilang: 2(2x - 1) + (x + 4) = 15 \implies 5x + 2 = 15 \implies x = 13/5 = 2{,}6, lalu uji balik ke persamaan awal.
+
+Hindari dua kesalahan umum: membagi kedua ruas dengan ekspresi bervariabel yang bisa bernilai nol (seperti x), dan langsung menyimpulkan "tidak ada solusi" ketika D = 0 tanpa mengecek apakah kedua garis sebenarnya berimpit.

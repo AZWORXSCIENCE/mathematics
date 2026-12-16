@@ -1,0 +1,6 @@
+[project]
+name = "azworxscience-mathematics"
+version = "0.1.0"
+description = "Unreleased introductory mathematics concept drafts and examples"
+requires-python = ">=3.12"
+dependencies = []

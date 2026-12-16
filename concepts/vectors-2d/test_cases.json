@@ -1,0 +1,198 @@
+{
+  "concept_id": "math.geometry.vectors-2d",
+  "floating_point_notes": "Using math.hypot avoids intermediate squaring overflow at ~1e200. Clamping cos(theta) to [-1, 1] prevents domain errors when parallel vectors round to 1.0 + 2e-16.",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-15,
+    "rationale": "Exact algebraic/rational reference norms and projections verified in float64."
+  },
+  "cases": [
+    {
+      "name": "norm_3_4_5",
+      "category": "normal",
+      "function": "vec_norm",
+      "inputs": {
+        "u": [
+          3.0,
+          4.0
+        ]
+      },
+      "expected": 5.0,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "orthogonal_angle",
+      "category": "normal",
+      "function": "vec_angle",
+      "inputs": {
+        "u": [
+          3.0,
+          4.0
+        ],
+        "v": [
+          -4.0,
+          3.0
+        ]
+      },
+      "expected": 1.5707963267948966,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "angle_u_w",
+      "category": "normal",
+      "function": "vec_angle",
+      "inputs": {
+        "u": [
+          3.0,
+          4.0
+        ],
+        "v": [
+          1.0,
+          2.0
+        ]
+      },
+      "expected": 0.17985349979247828,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "projection_exact",
+      "category": "normal",
+      "function": "vec_proj",
+      "inputs": {
+        "v": [
+          1.0,
+          2.0
+        ],
+        "u": [
+          3.0,
+          4.0
+        ]
+      },
+      "expected": [
+        1.32,
+        1.76
+      ],
+      "origin": "gemini-research"
+    },
+    {
+      "name": "boundary_overflow_safe_norm",
+      "category": "boundary",
+      "function": "vec_norm",
+      "inputs": {
+        "u": [
+          1e+200,
+          1e+200
+        ]
+      },
+      "expected": 1.414213562373095e+200,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "invalid_zero_vector_angle",
+      "category": "invalid",
+      "function": "vec_angle",
+      "inputs": {
+        "u": [
+          0.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0
+        ]
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "invalid_zero_projection",
+      "category": "invalid",
+      "function": "vec_proj",
+      "inputs": {
+        "v": [
+          1.0,
+          2.0
+        ],
+        "u": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "regression_near_parallel_angle",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "vec_angle",
+      "inputs": {
+        "u": [
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          1e-12
+        ]
+      },
+      "override_abs_tol": 0.0,
+      "expected": 1e-12
+    },
+    {
+      "name": "regression_large_angles",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "vec_angle",
+      "inputs": {
+        "u": [
+          1e+308,
+          1e+308
+        ],
+        "v": [
+          -1e+308,
+          1e+308
+        ]
+      },
+      "expected": 1.5707963267948966
+    },
+    {
+      "name": "regression_wrong_shape",
+      "category": "invalid",
+      "origin": "engineering-regression",
+      "function": "vec_proj",
+      "inputs": {
+        "v": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "u": [
+          3.0,
+          4.0
+        ]
+      },
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "regression_zero_projection_value",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "vec_proj",
+      "inputs": {
+        "v": [
+          0.0,
+          0.0
+        ],
+        "u": [
+          3.0,
+          4.0
+        ]
+      },
+      "expected": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

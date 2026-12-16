@@ -1,0 +1,1868 @@
+{
+  "scope": "Mission 05 mathematics only",
+  "observed_at_utc": "2026-12-16T15:35:38.147886+00:00",
+  "executor": "OpenAI ChatGPT (AI engineering execution, not an independent human reviewer)",
+  "base_commit": "81fadc2e3a1cb7141eb3543128aa19f07b84efc7",
+  "core_commit": "46b19bfead19ddebf3462302915ae448273e2425",
+  "revision_note": "Pre-commit local evidence identifies tested tree by SHA-256 of each file; exact remote commit and its CI run are recorded in the pull request.",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "dependencies": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.6.3"
+    },
+    "clean_install": false,
+    "random_seed": "not applicable (deterministic)"
+  },
+  "commands": {
+    "examples_and_integrity": "python -m unittest discover -s tests -v",
+    "core_from_workspace": "python base/core/validator.py mathematics/concepts/*/concept.json"
+  },
+  "checks": {
+    "research_cases_passed": 39,
+    "regressions_passed": 24,
+    "integrity_tests_passed": 5,
+    "total_unittest_passed": 68,
+    "core_structural_passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "core_stdout": "mathematics/concepts/derivative-intro/concept.json: PASS (structure only)\nmathematics/concepts/discrete-intro/concept.json: PASS (structure only)\nmathematics/concepts/linear-equations/concept.json: PASS (structure only)\nmathematics/concepts/linear-functions/concept.json: PASS (structure only)\nmathematics/concepts/right-triangles/concept.json: PASS (structure only)\nmathematics/concepts/vectors-2d/concept.json: PASS (structure only)\n",
+  "unittest_execution_summary": [
+    "----------------------------------------------------------------------",
+    "Ran 68 tests in 0.013s",
+    "",
+    "OK"
+  ],
+  "file_sha256": {
+    ".github/workflows/ci.yml": "344330e80a7846710d7461a580ccc6ac7cb3c4a424edbc7db667c7beb07f9c45",
+    ".gitignore": "37ee395566fa88cdaea549e0d4790306b3333162068f64b6da02dcddfbfdcfbd",
+    "AGENTS.md": "0186461cd5a2cb02b99d9bbe9e0dae6822968608def16bffd3aba030e8d5c09d",
+    "AI_DISCLOSURE.md": "d39af40e0bd7000e9ec79a20f33a8ff9eeaf811adf0ea587f0ba9e1b5ce80225",
+    "CITATION.cff": "93c21d939857c5ce7ec3712d97fd370d5b35426c4302de320a4b4823ed148750",
+    "CONCEPT_DEPENDENCIES.json": "f4de0ac4118398d88117d1e660e8f8024e36e43f38566e3492ce56929cddd902",
+    "CONTRIBUTING.md": "95d106c19b73e1462f4a94ea4e9293f0879e3f1b6bb42fedb89bbcbe3f9207cf",
+    "LICENSE_AND_PROVENANCE.md": "ee44a9771c2261c25ee77611888e29cc9c42c7fcc51c29e795d6ae15729984bf",
+    "README.md": "3cd28abe42af518354a27a1538453239be731407d85b0305f2e2f9a019f1e101",
+    "REFERENCES.bib": "8301def7ae6129d8794d64644829bf912f91b306f0602b9108d4e36f53236757",
+    "ROADMAP.md": "70f4125539c707f1f595f278ff92f3c893f7239755ed41367e8291f77ad5cf4f",
+    "SOURCE_REGISTRY.json": "82621bf66f7883cf3a2155b1243c4a825cdf4a425a1a5ae4c70e1d79f908b767",
+    "concepts/derivative-intro/concept.json": "04bc5df670d08893475c69431cbe076350096a0e3c19a72acc3836a55a092308",
+    "concepts/derivative-intro/derivation.md": "5d635183ca51c96a4d1fd96eb18e0ffa963f5577d9a1ab095324eeb8b5d42665",
+    "concepts/derivative-intro/evidence.md": "a45cfbe443d7778ef715c55f357723b590a4da215a6f3fdaecfa46de0f11c22a",
+    "concepts/derivative-intro/examples.py": "a02302fdc9733f16ab0668179983a186ca7e144a45b76a961a40b7d5c131a690",
+    "concepts/derivative-intro/learn.id.md": "e51842b3024632dc820f1601c61dddae9acba091f5d64b9dcef4e9d0111f78db",
+    "concepts/derivative-intro/references.bib": "f6ca77bf53362565261d8ef11b5d929990f247c5058d580c81bd0803114ee1a0",
+    "concepts/derivative-intro/test_cases.json": "5d1c33be6f8713530c81179e51924bfbbc66d18d8a49abe64a7be1659f1640ee",
+    "concepts/derivative-intro/theory.md": "d417dad79eb6216d39a7b6bb28604d93675dcec78dbb0ef0988c45adf342a178",
+    "concepts/discrete-intro/concept.json": "047dbc3932c089cf3d817d086f4a0d25ae00f1a4870b1a2e9773565d91e47dbe",
+    "concepts/discrete-intro/derivation.md": "4f162bb9fbf2257f81d0ab9ca82f5203d6c11d477e34698140252fb9290531ee",
+    "concepts/discrete-intro/evidence.md": "fbb9d429bbce02a822b7d9a2a614cc0aca72c87860ff8dba0c9fd1e1751a6fe8",
+    "concepts/discrete-intro/examples.py": "5cd324a3e07b31ce6f47da1db83ac7fefbf05410b33dd308a924c16f044b7f56",
+    "concepts/discrete-intro/learn.id.md": "62a51c6a75bc61cd8c2efad4d125818c649b9b0d12ebba6eaf06956ea9c19b54",
+    "concepts/discrete-intro/references.bib": "ddb40649771d19337b1991e075bdd3404993be847a34a92da4d35f8b9bfda2e2",
+    "concepts/discrete-intro/test_cases.json": "0c94089a79d42b6c382e6e65b567801de07ec7a2b36c406ca391f1633768a6ff",
+    "concepts/discrete-intro/theory.md": "d243756f8fdee9feec69a70933b4b45ccc93135211b187fbb71c29b9e3231848",
+    "concepts/linear-equations/concept.json": "edbe101de1eca45d419682d4cbdaa04f36357807b535e0e5ebd782cadae01cbb",
+    "concepts/linear-equations/derivation.md": "a1b53ee1528aefe870de59a034e341cef93a0659e1980ba4c58a776a20de6fe1",
+    "concepts/linear-equations/evidence.md": "c2e6e33bc075543c04e932683fabba2dc563c68191244cc2ab69e9e02dda4a7c",
+    "concepts/linear-equations/examples.py": "9716412b5473126f524bdd4639b8d232baf5696d5a06ad4fab68d1e63ac3a9fa",
+    "concepts/linear-equations/learn.id.md": "7aa1ab5009e996e03dd2c25869abcd295e6b3738069d493b1ad54716f1422a54",
+    "concepts/linear-equations/references.bib": "d9827184b4ab079a4d12426cb4c6ef27de4609cf9e199edd011eee0fb0b341ff",
+    "concepts/linear-equations/test_cases.json": "643d61736dec61025665edffdc70e2b575bb2001823b789d7fe3f83177030a96",
+    "concepts/linear-equations/theory.md": "ced4c33e5fb216b507a598a30f8405f7649a01bf8c68431ce385129b7dda30dd",
+    "concepts/linear-functions/concept.json": "70ab07e1f61bcbe204dae5d976fe76269bd3c0a676eb42e60e4263fc0498509d",
+    "concepts/linear-functions/derivation.md": "5e3b1bce131d996e28ea1224074a95c8302d80354c81cdeedd03c355075b27b1",
+    "concepts/linear-functions/evidence.md": "3172fb8f7e85b78966f9a1e1215cdeb6810c150367c893d7a9578c7d7c10e47a",
+    "concepts/linear-functions/examples.py": "6e81f0c63705b3a6e762f5d13b1ba3c9bb31205197cdabd91e32d626861ea9fb",
+    "concepts/linear-functions/learn.id.md": "dee7ebb2f17c4d0f7414bab1d366d1906734921759fdb4151e7f86b2626e4035",
+    "concepts/linear-functions/references.bib": "8f4fb88cff2284fc67773cbf5299ef16d3ad122d4dfc06e66d69301904eef5b4",
+    "concepts/linear-functions/test_cases.json": "555a3a78c6a13520b15f734cc4ce92af5aa4b4a48d73bbc02e646bfce2e7bd44",
+    "concepts/linear-functions/theory.md": "64d7a145200ff92d1fd59b7340a31a2c295eab9fd8f4cafd428ae69ffe64cdcb",
+    "concepts/right-triangles/concept.json": "7d7505bfaa19f69b63ec70f76112e895d6c622644454e3bed97a2e2936242a3e",
+    "concepts/right-triangles/derivation.md": "973b311e6db0d198cf61479219eacb8bf93d61edfde5e2aa4495856f496c5d7d",
+    "concepts/right-triangles/evidence.md": "e669236b00e21bab80b8af2baf5394c10d24487915b5d70eaf7dea8482d732b9",
+    "concepts/right-triangles/examples.py": "1b6d16462fa9ecc0c3103e89cdb718fd8d2331197d3d237adb365c7eb30c0912",
+    "concepts/right-triangles/learn.id.md": "00daf18c9374b7894086356e40834cb74da44145414ffc2eecebcc33dd9eb058",
+    "concepts/right-triangles/references.bib": "c9cc02980deb82e859527637bac46f02b9e8ed751f19e7e483ae91f6f36152c4",
+    "concepts/right-triangles/test_cases.json": "1032b93d1af0f1a9d0e7a96397f2438b943f8892c8570b41d2630f9fb324c567",
+    "concepts/right-triangles/theory.md": "439cd7f089cdd6eabeb05c6f994c313f075f9944ddf1cfa63d4c6e52eafec785",
+    "concepts/vectors-2d/concept.json": "1f08cdeb2c7adad04173a3ad762d4ae1e3a8bc69f8534642ba0967f8689f391c",
+    "concepts/vectors-2d/derivation.md": "2a16b7492178b9f62d1a5b67fb3d36546331b4834d2f034efdbdd6839794fefe",
+    "concepts/vectors-2d/evidence.md": "24c03685ea49e0a4cd4bf0523082fc51782b11695d71e18ec44e9fba99203821",
+    "concepts/vectors-2d/examples.py": "e5313f31b24d653f1196e507e74cd8fb9290efa51df7a585f420aacb7efa8984",
+    "concepts/vectors-2d/learn.id.md": "7742560b30dce12cd891498a1e291cb1cc272521b6e2b375ed3cf2104004e836",
+    "concepts/vectors-2d/references.bib": "6d7476dd34ab8ee68c1fe64b9f09f6203028a44b93f261fe49345ffe471e78df",
+    "concepts/vectors-2d/test_cases.json": "83bdbaf1e7c3f7d4fb1dc1a25eaa4769bc49b341ae57e36496bf2090f1e6e2af",
+    "concepts/vectors-2d/theory.md": "2bdfbaefc5973b6c2129ab3018e35e8e0224de18994e18a1c081a5b4f108ba82",
+    "evidence/mission-05.md": "1411dd5b2a017100ce1e535fc49fdeab074020881d33a4c9dfe934e1549c2783",
+    "pyproject.toml": "6564079bc0ce50656b8f2a3de76619fa89baeca78d242af442b26d8612178333",
+    "tests/test_examples.py": "7fded48540041f5881993cf24d7b491d2bb77c02156c38654d0ed3688ca36499",
+    "tests/test_integrity.py": "1ce5662247583cba08952e3755dd642223e15b93be0a1f478a030fad2a786327"
+  },
+  "cases": [
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "poly_cubic_at_2",
+      "origin": "gemini-research",
+      "case": {
+        "name": "poly_cubic_at_2",
+        "category": "normal",
+        "expression": "x^3 - 2x^2 + 5x - 7",
+        "x": 2.0,
+        "h": 1e-05,
+        "expected": 9.0,
+        "origin": "gemini-research"
+      },
+      "expected": 9.0,
+      "observed": 9.000000000044409,
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "sin_at_1",
+      "origin": "gemini-research",
+      "case": {
+        "name": "sin_at_1",
+        "category": "normal",
+        "expression": "sin(x)",
+        "x": 1.0,
+        "h": 1e-05,
+        "expected": 0.5403023058681398,
+        "origin": "gemini-research"
+      },
+      "expected": 0.5403023058681398,
+      "observed": 0.5403023058564586,
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "product_sin_exp_at_1",
+      "origin": "gemini-research",
+      "case": {
+        "name": "product_sin_exp_at_1",
+        "category": "normal",
+        "expression": "sin(x)*exp(x)",
+        "x": 1.0,
+        "h": 1e-05,
+        "expected": 3.7560492270947266,
+        "origin": "gemini-research"
+      },
+      "expected": 3.7560492270947266,
+      "observed": 3.756049227062315,
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "quotient_at_3",
+      "origin": "gemini-research",
+      "case": {
+        "name": "quotient_at_3",
+        "category": "normal",
+        "expression": "(x^2+1)/(x-1)",
+        "x": 3.0,
+        "h": 1e-05,
+        "expected": 0.5,
+        "origin": "gemini-research"
+      },
+      "expected": 0.5,
+      "observed": 0.49999999997779554,
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "boundary_cusp_abs_x",
+      "origin": "gemini-research",
+      "case": {
+        "name": "boundary_cusp_abs_x",
+        "category": "boundary",
+        "expression": "abs(x)",
+        "x": 0.0,
+        "expected_one_sided": {
+          "left": -1.0,
+          "right": 1.0,
+          "smooth_consistent": false
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "left": -1.0,
+        "right": 1.0,
+        "smooth_consistent": false
+      },
+      "observed": {
+        "left": -1.0,
+        "right": 1.0,
+        "smooth_consistent": false
+      },
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "invalid_nonpositive_h",
+      "origin": "gemini-research",
+      "case": {
+        "name": "invalid_nonpositive_h",
+        "category": "invalid",
+        "function": "central_diff",
+        "inputs": {
+          "x": 1.0,
+          "h": 0.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require finite x and h > 0."
+      },
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "regression_step_not_representable",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_step_not_representable",
+        "category": "invalid",
+        "origin": "engineering-regression",
+        "function": "central_diff",
+        "inputs": {
+          "x": 1e+20,
+          "h": 1e-05
+        },
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Step must give distinct finite sample points."
+      },
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "regression_nonfinite_sample",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_nonfinite_sample",
+        "category": "invalid",
+        "origin": "engineering-regression",
+        "function": "central_diff",
+        "callback": "nonfinite",
+        "inputs": {
+          "x": 1.0,
+          "h": 1e-05
+        },
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Non-finite function sample or interval."
+      },
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.calculus.derivative-intro",
+      "name": "regression_constant_derivative",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_constant_derivative",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "expression": "constant",
+        "x": 2.0,
+        "h": 1e-05,
+        "expected": 0.0
+      },
+      "expected": 0.0,
+      "observed": 0.0,
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "bayes_screening_model",
+      "origin": "gemini-research",
+      "case": {
+        "name": "bayes_screening_model",
+        "category": "normal",
+        "function": "bayes_posterior",
+        "inputs": {
+          "prior": 0.01,
+          "likelihood": 0.99,
+          "false_positive": 0.05
+        },
+        "expected": 0.16666666666666666,
+        "origin": "gemini-research"
+      },
+      "expected": 0.16666666666666666,
+      "observed": 0.16666666666666666,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "binomial_10_6_half",
+      "origin": "gemini-research",
+      "case": {
+        "name": "binomial_10_6_half",
+        "category": "normal",
+        "function": "binomial_pmf",
+        "inputs": {
+          "n": 10,
+          "k": 6,
+          "p": 0.5
+        },
+        "expected": 0.205078125,
+        "origin": "gemini-research"
+      },
+      "expected": 0.205078125,
+      "observed": 0.205078125,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "boundary_deterministic_p0",
+      "origin": "gemini-research",
+      "case": {
+        "name": "boundary_deterministic_p0",
+        "category": "boundary",
+        "function": "binomial_pmf",
+        "inputs": {
+          "n": 5,
+          "k": 0,
+          "p": 0.0
+        },
+        "expected": 1.0,
+        "origin": "gemini-research"
+      },
+      "expected": 1.0,
+      "observed": 1.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "boundary_valid_pmf",
+      "origin": "gemini-research",
+      "case": {
+        "name": "boundary_valid_pmf",
+        "category": "boundary",
+        "function": "validate_pmf",
+        "inputs": {
+          "probs": [
+            0.2,
+            0.3,
+            0.5
+          ]
+        },
+        "expected": true,
+        "origin": "gemini-research"
+      },
+      "expected": true,
+      "observed": true,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "invalid_zero_evidence_bayes",
+      "origin": "gemini-research",
+      "case": {
+        "name": "invalid_zero_evidence_bayes",
+        "category": "invalid",
+        "function": "bayes_posterior",
+        "inputs": {
+          "prior": 0.5,
+          "likelihood": 0.0,
+          "false_positive": 0.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Conditioning event has zero probability."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "invalid_negative_prob",
+      "origin": "gemini-research",
+      "case": {
+        "name": "invalid_negative_prob",
+        "category": "invalid",
+        "function": "validate_pmf",
+        "inputs": {
+          "probs": [
+            -0.1,
+            1.1
+          ]
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Probability must be finite and in [0,1]."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "regression_negative_even_within_tolerance",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_negative_even_within_tolerance",
+        "category": "invalid",
+        "origin": "engineering-regression",
+        "function": "validate_pmf",
+        "inputs": {
+          "probs": [
+            -1e-13,
+            1.0
+          ]
+        },
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Probability must be finite and in [0,1]."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "regression_bayes_underflow",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_bayes_underflow",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "bayes_posterior",
+        "inputs": {
+          "prior": 1e-200,
+          "likelihood": 1e-200,
+          "false_positive": 0.0
+        },
+        "expected": 1.0
+      },
+      "expected": 1.0,
+      "observed": 1.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "regression_binomial_n1000",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_binomial_n1000",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "binomial_pmf",
+        "inputs": {
+          "n": 1000,
+          "k": 500,
+          "p": 0.5
+        },
+        "expected": 0.0252250181783608
+      },
+      "expected": 0.0252250181783608,
+      "observed": 0.0252250181783608,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.probability.discrete-intro",
+      "name": "regression_binomial_limit",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_binomial_limit",
+        "category": "invalid",
+        "origin": "engineering-regression",
+        "function": "binomial_pmf",
+        "inputs": {
+          "n": 1001,
+          "k": 500,
+          "p": 0.5
+        },
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require integers 0 <= k <= n <= 1000."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "1d_normal_integer",
+      "origin": "gemini-research",
+      "case": {
+        "name": "1d_normal_integer",
+        "category": "normal",
+        "function": "solve_linear_1d",
+        "inputs": {
+          "a": 3.0,
+          "b": -12.0
+        },
+        "expected": {
+          "status": "unique_solution",
+          "x": 4.0
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "status": "unique_solution",
+        "x": 4.0
+      },
+      "observed": {
+        "status": "unique_solution",
+        "x": 4.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "1d_normal_fraction",
+      "origin": "gemini-research",
+      "case": {
+        "name": "1d_normal_fraction",
+        "category": "normal",
+        "function": "solve_linear_1d",
+        "inputs": {
+          "a": 5.0,
+          "b": -13.0
+        },
+        "expected": {
+          "status": "unique_solution",
+          "x": 2.6
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "status": "unique_solution",
+        "x": 2.6
+      },
+      "observed": {
+        "status": "unique_solution",
+        "x": 2.6
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "1d_boundary_identity",
+      "origin": "gemini-research",
+      "case": {
+        "name": "1d_boundary_identity",
+        "category": "boundary",
+        "function": "solve_linear_1d",
+        "inputs": {
+          "a": 0.0,
+          "b": 0.0
+        },
+        "expected": {
+          "status": "infinitely_many_solutions",
+          "x": null
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "status": "infinitely_many_solutions",
+        "x": null
+      },
+      "observed": {
+        "status": "infinitely_many_solutions",
+        "x": null
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "1d_boundary_contradiction",
+      "origin": "gemini-research",
+      "case": {
+        "name": "1d_boundary_contradiction",
+        "category": "boundary",
+        "function": "solve_linear_1d",
+        "inputs": {
+          "a": 0.0,
+          "b": 5.0
+        },
+        "expected": {
+          "status": "no_solution",
+          "x": null
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "status": "no_solution",
+        "x": null
+      },
+      "observed": {
+        "status": "no_solution",
+        "x": null
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "2x2_normal_unique",
+      "origin": "gemini-research",
+      "case": {
+        "name": "2x2_normal_unique",
+        "category": "normal",
+        "function": "solve_linear_2x2",
+        "inputs": {
+          "a11": 2.0,
+          "a12": 3.0,
+          "b1": 8.0,
+          "a21": 5.0,
+          "a22": -1.0,
+          "b2": 3.0
+        },
+        "expected": {
+          "status": "unique",
+          "solution": [
+            1.0,
+            2.0
+          ]
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          2.0
+        ]
+      },
+      "observed": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          2.0
+        ],
+        "det": -17.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "2x2_boundary_ill_conditioned",
+      "origin": "gemini-research",
+      "case": {
+        "name": "2x2_boundary_ill_conditioned",
+        "category": "boundary",
+        "function": "solve_linear_2x2",
+        "inputs": {
+          "a11": 1.0,
+          "a12": 1.0,
+          "b1": 2.0,
+          "a21": 1.0,
+          "a22": 1.00000001,
+          "b2": 2.00000001
+        },
+        "expected": {
+          "status": "unique",
+          "solution": [
+            1.0,
+            1.0
+          ]
+        },
+        "override_rel_tol": 1e-07,
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          1.0
+        ]
+      },
+      "observed": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          1.0
+        ],
+        "det": 9.99999993922529e-09
+      },
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "2x2_boundary_inconsistent",
+      "origin": "gemini-research",
+      "case": {
+        "name": "2x2_boundary_inconsistent",
+        "category": "boundary",
+        "function": "solve_linear_2x2",
+        "inputs": {
+          "a11": 1.0,
+          "a12": 2.0,
+          "b1": 3.0,
+          "a21": 2.0,
+          "a22": 4.0,
+          "b2": 7.0
+        },
+        "expected": {
+          "status": "inconsistent",
+          "solution": null
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "status": "inconsistent",
+        "solution": null
+      },
+      "observed": {
+        "status": "inconsistent",
+        "solution": null,
+        "det": 0.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "2x2_boundary_dependent",
+      "origin": "gemini-research",
+      "case": {
+        "name": "2x2_boundary_dependent",
+        "category": "boundary",
+        "function": "solve_linear_2x2",
+        "inputs": {
+          "a11": 1.0,
+          "a12": 2.0,
+          "b1": 3.0,
+          "a21": 2.0,
+          "a22": 4.0,
+          "b2": 6.0
+        },
+        "expected": {
+          "status": "dependent",
+          "solution": null
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "status": "dependent",
+        "solution": null
+      },
+      "observed": {
+        "status": "dependent",
+        "solution": null,
+        "det": 0.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "1d_invalid_nan",
+      "origin": "gemini-research",
+      "case": {
+        "name": "1d_invalid_nan",
+        "category": "invalid",
+        "function": "solve_linear_1d",
+        "inputs": {
+          "a": "NaN",
+          "b": 1.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Expected a finite real number."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "regression_tiny_nonzero",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_tiny_nonzero",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "solve_linear_1d",
+        "inputs": {
+          "a": 1e-13,
+          "b": -1e-13
+        },
+        "expected": {
+          "status": "unique_solution",
+          "x": 1.0
+        }
+      },
+      "expected": {
+        "status": "unique_solution",
+        "x": 1.0
+      },
+      "observed": {
+        "status": "unique_solution",
+        "x": 1.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "regression_zero_matrix_inconsistent",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_zero_matrix_inconsistent",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "solve_linear_2x2",
+        "inputs": {
+          "a11": 0.0,
+          "a12": 0.0,
+          "b1": 1.0,
+          "a21": 0.0,
+          "a22": 0.0,
+          "b2": 0.0
+        },
+        "expected": {
+          "status": "inconsistent",
+          "solution": null
+        }
+      },
+      "expected": {
+        "status": "inconsistent",
+        "solution": null
+      },
+      "observed": {
+        "status": "inconsistent",
+        "solution": null,
+        "det": 0.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "regression_zero_matrix_identity",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_zero_matrix_identity",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "solve_linear_2x2",
+        "inputs": {
+          "a11": 0.0,
+          "a12": 0.0,
+          "b1": 0.0,
+          "a21": 0.0,
+          "a22": 0.0,
+          "b2": 0.0
+        },
+        "expected": {
+          "status": "dependent",
+          "solution": null
+        }
+      },
+      "expected": {
+        "status": "dependent",
+        "solution": null
+      },
+      "observed": {
+        "status": "dependent",
+        "solution": null,
+        "det": 0.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "regression_scaled_identity",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_scaled_identity",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "solve_linear_2x2",
+        "inputs": {
+          "a11": 1e-07,
+          "a12": 0.0,
+          "b1": 1e-07,
+          "a21": 0.0,
+          "a22": 1e-07,
+          "b2": 2e-07
+        },
+        "expected": {
+          "status": "unique",
+          "solution": [
+            1.0,
+            2.0
+          ]
+        }
+      },
+      "expected": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          2.0
+        ]
+      },
+      "observed": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          2.0
+        ],
+        "det": 9.999999999999998e-15
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "regression_large_determinant",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_large_determinant",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "solve_linear_2x2",
+        "inputs": {
+          "a11": 1e+308,
+          "a12": 0.0,
+          "b1": 1e+308,
+          "a21": 0.0,
+          "a22": 1e+308,
+          "b2": 1e+308
+        },
+        "expected": {
+          "status": "unique",
+          "solution": [
+            1.0,
+            1.0
+          ],
+          "det": null
+        }
+      },
+      "expected": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          1.0
+        ],
+        "det": null
+      },
+      "observed": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          1.0
+        ],
+        "det": null
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.algebra.linear-equations",
+      "name": "regression_unrepresentable_solution",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_unrepresentable_solution",
+        "category": "invalid",
+        "origin": "engineering-regression",
+        "function": "solve_linear_1d",
+        "inputs": {
+          "a": 1e-308,
+          "b": -1e+308
+        },
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Solution is outside the binary64 range."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "two_point_normal",
+      "origin": "gemini-research",
+      "case": {
+        "name": "two_point_normal",
+        "category": "normal",
+        "function": "linear_from_two_points",
+        "inputs": {
+          "x1": 2.0,
+          "y1": 5.0,
+          "x2": 6.0,
+          "y2": 17.0
+        },
+        "expected": [
+          3.0,
+          -1.0
+        ],
+        "origin": "gemini-research"
+      },
+      "expected": [
+        3.0,
+        -1.0
+      ],
+      "observed": [
+        3.0,
+        -1.0
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "eval_normal",
+      "origin": "gemini-research",
+      "case": {
+        "name": "eval_normal",
+        "category": "normal",
+        "function": "eval_linear",
+        "inputs": {
+          "m": 3.0,
+          "b": -1.0,
+          "x": 10.0
+        },
+        "expected": 29.0,
+        "origin": "gemini-research"
+      },
+      "expected": 29.0,
+      "observed": 29.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "horizontal_boundary",
+      "origin": "gemini-research",
+      "case": {
+        "name": "horizontal_boundary",
+        "category": "boundary",
+        "function": "linear_from_two_points",
+        "inputs": {
+          "x1": -3.0,
+          "y1": 4.0,
+          "x2": 5.0,
+          "y2": 4.0
+        },
+        "expected": [
+          0.0,
+          4.0
+        ],
+        "origin": "gemini-research"
+      },
+      "expected": [
+        0.0,
+        4.0
+      ],
+      "observed": [
+        0.0,
+        4.0
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "strict_linearity_true",
+      "origin": "gemini-research",
+      "case": {
+        "name": "strict_linearity_true",
+        "category": "boundary",
+        "function": "is_strictly_linear",
+        "inputs": {
+          "m": 2.5,
+          "b": 0.0
+        },
+        "expected": true,
+        "origin": "gemini-research"
+      },
+      "expected": true,
+      "observed": true,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "strict_linearity_false_affine",
+      "origin": "gemini-research",
+      "case": {
+        "name": "strict_linearity_false_affine",
+        "category": "normal",
+        "function": "is_strictly_linear",
+        "inputs": {
+          "m": 3.0,
+          "b": -1.0
+        },
+        "expected": false,
+        "origin": "gemini-research"
+      },
+      "expected": false,
+      "observed": false,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "vertical_line_invalid",
+      "origin": "gemini-research",
+      "case": {
+        "name": "vertical_line_invalid",
+        "category": "invalid",
+        "function": "linear_from_two_points",
+        "inputs": {
+          "x1": 3.0,
+          "y1": 1.0,
+          "x2": 3.0,
+          "y2": 9.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Equal x coordinates do not define a unique affine function."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "regression_tiny_nonzero_dx",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_tiny_nonzero_dx",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "linear_from_two_points",
+        "inputs": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 1e-14,
+          "y2": 2e-14
+        },
+        "expected": [
+          2.0,
+          0.0
+        ]
+      },
+      "expected": [
+        2.0,
+        0.0
+      ],
+      "observed": [
+        2.0,
+        0.0
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "regression_nonzero_intercept",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_nonzero_intercept",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "is_strictly_linear",
+        "inputs": {
+          "m": 3.0,
+          "b": 1e-14
+        },
+        "expected": false
+      },
+      "expected": false,
+      "observed": false,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "regression_finite_cancellation",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_finite_cancellation",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "eval_linear",
+        "inputs": {
+          "m": 1e+308,
+          "b": -1e+308,
+          "x": 2.0
+        },
+        "expected": 1e+308
+      },
+      "expected": 1e+308,
+      "observed": 1e+308,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.functions.linear-functions",
+      "name": "regression_output_overflow",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_output_overflow",
+        "category": "invalid",
+        "origin": "engineering-regression",
+        "function": "eval_linear",
+        "inputs": {
+          "m": 1e+308,
+          "b": 0.0,
+          "x": 2.0
+        },
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Result exceeds the binary64 range."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.trigonometry.right-triangles",
+      "name": "right_3_4_5",
+      "origin": "gemini-research",
+      "case": {
+        "name": "right_3_4_5",
+        "category": "normal",
+        "function": "trig_ratios_right_triangle",
+        "inputs": {
+          "opposite": 3.0,
+          "adjacent": 4.0
+        },
+        "expected": {
+          "hypotenuse": 5.0,
+          "theta_rad": 0.6435011087932844,
+          "sin": 0.6,
+          "cos": 0.8,
+          "tan": 0.75
+        },
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "hypotenuse": 5.0,
+        "theta_rad": 0.6435011087932844,
+        "sin": 0.6,
+        "cos": 0.8,
+        "tan": 0.75
+      },
+      "observed": {
+        "hypotenuse": 5.0,
+        "theta_rad": 0.6435011087932844,
+        "sin": 0.6,
+        "cos": 0.8,
+        "tan": 0.75
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.trigonometry.right-triangles",
+      "name": "law_of_cosines_60deg",
+      "origin": "gemini-research",
+      "case": {
+        "name": "law_of_cosines_60deg",
+        "category": "normal",
+        "function": "law_of_cosines_side",
+        "inputs": {
+          "a": 7.0,
+          "b": 10.0,
+          "gamma_rad": 1.0471975511965976
+        },
+        "expected": 8.888194417315589,
+        "origin": "gemini-research"
+      },
+      "expected": 8.888194417315589,
+      "observed": 8.888194417315589,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.trigonometry.right-triangles",
+      "name": "law_of_cosines_pythagoras_boundary",
+      "origin": "gemini-research",
+      "case": {
+        "name": "law_of_cosines_pythagoras_boundary",
+        "category": "boundary",
+        "function": "law_of_cosines_side",
+        "inputs": {
+          "a": 3.0,
+          "b": 4.0,
+          "gamma_rad": 1.5707963267948966
+        },
+        "expected": 5.0,
+        "origin": "gemini-research"
+      },
+      "expected": 5.0,
+      "observed": 5.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.trigonometry.right-triangles",
+      "name": "invalid_nonpositive_leg",
+      "origin": "gemini-research",
+      "case": {
+        "name": "invalid_nonpositive_leg",
+        "category": "invalid",
+        "function": "trig_ratios_right_triangle",
+        "inputs": {
+          "opposite": 0.0,
+          "adjacent": 4.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Lengths must be finite and strictly positive."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.trigonometry.right-triangles",
+      "name": "invalid_degenerate_angle",
+      "origin": "gemini-research",
+      "case": {
+        "name": "invalid_degenerate_angle",
+        "category": "invalid",
+        "function": "law_of_cosines_side",
+        "inputs": {
+          "a": 3.0,
+          "b": 4.0,
+          "gamma_rad": 3.141592653589793
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require a > 0, b > 0, and 0 < gamma < pi."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.trigonometry.right-triangles",
+      "name": "regression_near_degenerate_angle",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_near_degenerate_angle",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "law_of_cosines_side",
+        "inputs": {
+          "a": 1.0,
+          "b": 1.0,
+          "gamma_rad": 1e-10
+        },
+        "override_abs_tol": 0.0,
+        "expected": 1e-10
+      },
+      "expected": 1e-10,
+      "observed": 1e-10,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 0.0,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.trigonometry.right-triangles",
+      "name": "regression_large_sides",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_large_sides",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "law_of_cosines_side",
+        "inputs": {
+          "a": 3e+155,
+          "b": 4e+155,
+          "gamma_rad": 1.5707963267948966
+        },
+        "expected": 5e+155
+      },
+      "expected": 5e+155,
+      "observed": 4.999999999999999e+155,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.trigonometry.right-triangles",
+      "name": "regression_unrepresentable_side",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_unrepresentable_side",
+        "category": "invalid",
+        "origin": "engineering-regression",
+        "function": "law_of_cosines_side",
+        "inputs": {
+          "a": 1.7e+308,
+          "b": 1.7e+308,
+          "gamma_rad": 1.5707963267948966
+        },
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Side is outside the representable positive binary64 range."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "norm_3_4_5",
+      "origin": "gemini-research",
+      "case": {
+        "name": "norm_3_4_5",
+        "category": "normal",
+        "function": "vec_norm",
+        "inputs": {
+          "u": [
+            3.0,
+            4.0
+          ]
+        },
+        "expected": 5.0,
+        "origin": "gemini-research"
+      },
+      "expected": 5.0,
+      "observed": 5.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "orthogonal_angle",
+      "origin": "gemini-research",
+      "case": {
+        "name": "orthogonal_angle",
+        "category": "normal",
+        "function": "vec_angle",
+        "inputs": {
+          "u": [
+            3.0,
+            4.0
+          ],
+          "v": [
+            -4.0,
+            3.0
+          ]
+        },
+        "expected": 1.5707963267948966,
+        "origin": "gemini-research"
+      },
+      "expected": 1.5707963267948966,
+      "observed": 1.5707963267948966,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "angle_u_w",
+      "origin": "gemini-research",
+      "case": {
+        "name": "angle_u_w",
+        "category": "normal",
+        "function": "vec_angle",
+        "inputs": {
+          "u": [
+            3.0,
+            4.0
+          ],
+          "v": [
+            1.0,
+            2.0
+          ]
+        },
+        "expected": 0.17985349979247828,
+        "origin": "gemini-research"
+      },
+      "expected": 0.17985349979247828,
+      "observed": 0.17985349979247828,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "projection_exact",
+      "origin": "gemini-research",
+      "case": {
+        "name": "projection_exact",
+        "category": "normal",
+        "function": "vec_proj",
+        "inputs": {
+          "v": [
+            1.0,
+            2.0
+          ],
+          "u": [
+            3.0,
+            4.0
+          ]
+        },
+        "expected": [
+          1.32,
+          1.76
+        ],
+        "origin": "gemini-research"
+      },
+      "expected": [
+        1.32,
+        1.76
+      ],
+      "observed": [
+        1.32,
+        1.76
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "boundary_overflow_safe_norm",
+      "origin": "gemini-research",
+      "case": {
+        "name": "boundary_overflow_safe_norm",
+        "category": "boundary",
+        "function": "vec_norm",
+        "inputs": {
+          "u": [
+            1e+200,
+            1e+200
+          ]
+        },
+        "expected": 1.414213562373095e+200,
+        "origin": "gemini-research"
+      },
+      "expected": 1.414213562373095e+200,
+      "observed": 1.414213562373095e+200,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "invalid_zero_vector_angle",
+      "origin": "gemini-research",
+      "case": {
+        "name": "invalid_zero_vector_angle",
+        "category": "invalid",
+        "function": "vec_angle",
+        "inputs": {
+          "u": [
+            0.0,
+            0.0
+          ],
+          "v": [
+            1.0,
+            0.0
+          ]
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Direction is undefined for the zero vector."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "invalid_zero_projection",
+      "origin": "gemini-research",
+      "case": {
+        "name": "invalid_zero_projection",
+        "category": "invalid",
+        "function": "vec_proj",
+        "inputs": {
+          "v": [
+            1.0,
+            2.0
+          ],
+          "u": [
+            0.0,
+            0.0
+          ]
+        },
+        "expected_exception": "ValueError",
+        "origin": "gemini-research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Direction is undefined for the zero vector."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "regression_near_parallel_angle",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_near_parallel_angle",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "vec_angle",
+        "inputs": {
+          "u": [
+            1.0,
+            0.0
+          ],
+          "v": [
+            1.0,
+            1e-12
+          ]
+        },
+        "override_abs_tol": 0.0,
+        "expected": 1e-12
+      },
+      "expected": 1e-12,
+      "observed": 1e-12,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 0.0,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "regression_large_angles",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_large_angles",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "vec_angle",
+        "inputs": {
+          "u": [
+            1e+308,
+            1e+308
+          ],
+          "v": [
+            -1e+308,
+            1e+308
+          ]
+        },
+        "expected": 1.5707963267948966
+      },
+      "expected": 1.5707963267948966,
+      "observed": 1.5707963267948966,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "regression_wrong_shape",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_wrong_shape",
+        "category": "invalid",
+        "origin": "engineering-regression",
+        "function": "vec_proj",
+        "inputs": {
+          "v": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "u": [
+            3.0,
+            4.0
+          ]
+        },
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Vector must contain two finite real numbers."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "math.geometry.vectors-2d",
+      "name": "regression_zero_projection_value",
+      "origin": "engineering-regression",
+      "case": {
+        "name": "regression_zero_projection_value",
+        "category": "boundary",
+        "origin": "engineering-regression",
+        "function": "vec_proj",
+        "inputs": {
+          "v": [
+            0.0,
+            0.0
+          ],
+          "u": [
+            3.0,
+            4.0
+          ]
+        },
+        "expected": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected": [
+        0.0,
+        0.0
+      ],
+      "observed": [
+        0.0,
+        0.0
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    }
+  ]
+}

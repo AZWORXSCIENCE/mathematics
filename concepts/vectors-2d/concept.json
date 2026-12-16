@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "id": "math.geometry.vectors-2d",
+  "title": "Two-Dimensional Vectors",
+  "domain": "mathematics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.algebra.linear-equations"
+  ],
+  "learning_objectives": [
+    "Represent 2D Euclidean vectors in Cartesian component form u = (u_x, u_y) and perform vector addition, subtraction, and scalar multiplication.",
+    "Compute Euclidean norms safely without floating-point overflow, construct unit vectors, and verify the Cauchy-Schwarz and triangle inequalities.",
+    "Evaluate the algebraic and geometric dot product to test orthogonality and compute angles between nonzero vectors.",
+    "Decompose a vector into parallel and orthogonal components via vector projection."
+  ],
+  "assumptions": [
+    "Vectors reside in the real 2D Euclidean inner-product space R^2 with standard orthonormal basis i = (1, 0) and j = (0, 1).",
+    "All vector components are finite real numbers.",
+    "Unit directions and projection axes must be nonzero; both vectors must be nonzero to define the angle."
+  ],
+  "equations": [
+    {
+      "latex": "\\mathbf{u} + \\mathbf{v} = (u_x + v_x, u_y + v_y), \\quad \\|\\mathbf{u}\\| = \\sqrt{u_x^2 + u_y^2}",
+      "symbols": [
+        {
+          "symbol": "\\mathbf{u}",
+          "meaning": "first 2D vector (u_x, u_y)",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\mathbf{v}",
+          "meaning": "second 2D vector (v_x, v_y)",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\|\\mathbf{u}\\|",
+          "meaning": "Euclidean norm  (magnitude) of u",
+          "unit": "1"
+        },
+        {
+          "symbol": "u_x,u_y",
+          "meaning": "components of u",
+          "unit": "1"
+        },
+        {
+          "symbol": "v_x,v_y",
+          "meaning": "components of v",
+          "unit": "1"
+        }
+      ]
+    },
+    {
+      "latex": "\\mathbf{u} \\cdot \\mathbf{v} = u_x v_x + u_y v_y = \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|\\cos\\theta, \\quad \\operatorname{proj}_{\\mathbf{u}}\\mathbf{v} = \\frac{\\mathbf{v}\\cdot\\mathbf{u}}{\\|\\mathbf{u}\\|^2}\\mathbf{u}",
+      "symbols": [
+        {
+          "symbol": "\\mathbf{u} \\cdot \\mathbf{v}",
+          "meaning": "Euclidean dot (scalar) product",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "angle between nonzero vectors in [0, pi]",
+          "unit": "rad"
+        },
+        {
+          "symbol": "\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v}",
+          "meaning": "orthogonal vector projection of v onto u",
+          "unit": "1"
+        },
+        {
+          "symbol": "u,v",
+          "meaning": "nonzero u and vector v; both nonzero for angle",
+          "unit": "1"
+        },
+        {
+          "symbol": "u_x,u_y,v_x,v_y",
+          "meaning": "Cartesian components",
+          "unit": "1"
+        },
+        {
+          "symbol": "||u||,||v||",
+          "meaning": "Euclidean vector magnitudes",
+          "unit": "1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "strang2016calc3",
+    "axler2024ladr",
+    "strang2023ila",
+    "knight1995vectors",
+    "ieee754_2019",
+    "goldberg1991float"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Restricted to 2D Euclidean space R^2; 3D cross products and non-Euclidean norms are outside MVP scope.",
+      "Scaled angle and projection reduce premature overflow; dot product and addition reject non-finite intermediate outputs. Extremely small components can still underflow."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

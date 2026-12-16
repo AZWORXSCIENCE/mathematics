@@ -1,0 +1,141 @@
+{
+  "concept_id": "math.functions.linear-functions",
+  "floating_point_notes": "When x1 and x2 are nearly identical, (y2 - y1)/(x2 - x1) suffers subtractive cancellation; guard with abs(dx) <= tol.",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-15,
+    "rationale": "Exact rational slopes/intercepts verified within float64 rounding bounds."
+  },
+  "cases": [
+    {
+      "name": "two_point_normal",
+      "category": "normal",
+      "function": "linear_from_two_points",
+      "inputs": {
+        "x1": 2.0,
+        "y1": 5.0,
+        "x2": 6.0,
+        "y2": 17.0
+      },
+      "expected": [
+        3.0,
+        -1.0
+      ],
+      "origin": "gemini-research"
+    },
+    {
+      "name": "eval_normal",
+      "category": "normal",
+      "function": "eval_linear",
+      "inputs": {
+        "m": 3.0,
+        "b": -1.0,
+        "x": 10.0
+      },
+      "expected": 29.0,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "horizontal_boundary",
+      "category": "boundary",
+      "function": "linear_from_two_points",
+      "inputs": {
+        "x1": -3.0,
+        "y1": 4.0,
+        "x2": 5.0,
+        "y2": 4.0
+      },
+      "expected": [
+        0.0,
+        4.0
+      ],
+      "origin": "gemini-research"
+    },
+    {
+      "name": "strict_linearity_true",
+      "category": "boundary",
+      "function": "is_strictly_linear",
+      "inputs": {
+        "m": 2.5,
+        "b": 0.0
+      },
+      "expected": true,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "strict_linearity_false_affine",
+      "category": "normal",
+      "function": "is_strictly_linear",
+      "inputs": {
+        "m": 3.0,
+        "b": -1.0
+      },
+      "expected": false,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "vertical_line_invalid",
+      "category": "invalid",
+      "function": "linear_from_two_points",
+      "inputs": {
+        "x1": 3.0,
+        "y1": 1.0,
+        "x2": 3.0,
+        "y2": 9.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "regression_tiny_nonzero_dx",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "linear_from_two_points",
+      "inputs": {
+        "x1": 0.0,
+        "y1": 0.0,
+        "x2": 1e-14,
+        "y2": 2e-14
+      },
+      "expected": [
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "name": "regression_nonzero_intercept",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "is_strictly_linear",
+      "inputs": {
+        "m": 3.0,
+        "b": 1e-14
+      },
+      "expected": false
+    },
+    {
+      "name": "regression_finite_cancellation",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "eval_linear",
+      "inputs": {
+        "m": 1e+308,
+        "b": -1e+308,
+        "x": 2.0
+      },
+      "expected": 1e+308
+    },
+    {
+      "name": "regression_output_overflow",
+      "category": "invalid",
+      "origin": "engineering-regression",
+      "function": "eval_linear",
+      "inputs": {
+        "m": 1e+308,
+        "b": 0.0,
+        "x": 2.0
+      },
+      "expected_exception": "ValueError"
+    }
+  ]
+}

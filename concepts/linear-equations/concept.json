@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "id": "math.algebra.linear-equations",
+  "title": "Linear Equations",
+  "domain": "mathematics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [],
+  "learning_objectives": [
+    "Classify one-variable linear equations ax + b = 0 into unique-solution, inconsistent (no solution), and identity (infinitely many solutions) cases.",
+    "Apply equivalence-preserving algebraic transformations over the real numbers and verify candidate solutions by back-substitution.",
+    "Solve 2x2 linear systems using elimination and Cramer's determinant criterion, interpreting solutions geometrically as line intersections.",
+    "Identify numerical ill-conditioning in nearly parallel linear systems and apply bounded finite-input validation in Python."
+  ],
+  "assumptions": [
+    "All coefficients and unknowns are finite real numbers. The executable example accepts binary64 inputs.",
+    "For unique one-variable solvability, the leading coefficient satisfies a != 0.",
+    "For unique 2x2 solvability, the coefficient determinant satisfies det(A) = a_11 a_22 - a_12 a_21 != 0.",
+    "Finite binary64 coefficients are interpreted exactly as rational numbers for rank classification; unique solutions are rounded once to binary64. Output representability is checked."
+  ],
+  "equations": [
+    {
+      "latex": "a x + b = 0 \\implies x = -\\frac{b}{a} \\quad (a \\neq 0)",
+      "symbols": [
+        {
+          "symbol": "x",
+          "meaning": "unknown real scalar variable",
+          "unit": "1"
+        },
+        {
+          "symbol": "a",
+          "meaning": "linear coefficient",
+          "unit": "1"
+        },
+        {
+          "symbol": "b",
+          "meaning": "constant term",
+          "unit": "1"
+        }
+      ]
+    },
+    {
+      "latex": "\\begin{cases} a_{11} x + a_{12} y = b_1 \\ a_{21} x + a_{22} y = b_2 \\end{cases}, \\quad D = a_{11}a_{22} - a_{12}a_{21}",
+      "symbols": [
+        {
+          "symbol": "x",
+          "meaning": "first unknown real scalar",
+          "unit": "1"
+        },
+        {
+          "symbol": "y",
+          "meaning": "second unknown real scalar",
+          "unit": "1"
+        },
+        {
+          "symbol": "a_{ij}",
+          "meaning": "coefficient in row i, column j",
+          "unit": "1"
+        },
+        {
+          "symbol": "b_i",
+          "meaning": "right-hand-side constant in equation i",
+          "unit": "1"
+        },
+        {
+          "symbol": "D",
+          "meaning": "determinant of the 2x2 coefficient matrix",
+          "unit": "1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "abramson2021algtrig",
+    "strang2023ila",
+    "mitocw1806sc",
+    "kieran1981equality",
+    "ieee754_2019",
+    "goldberg1991float",
+    "susanto2021matx"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Restricted to real-valued scalar equations and 2x2 linear systems; general n x n matrix decompositions are deferred.",
+      "Exact rank is not a noise model: near-singular systems may be ill-conditioned in their original measured inputs. The rounded determinant is a diagnostic only."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

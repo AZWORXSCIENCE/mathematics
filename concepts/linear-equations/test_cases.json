@@ -1,0 +1,261 @@
+{
+  "concept_id": "math.algebra.linear-equations",
+  "floating_point_notes": "Exact rational rank classification of the supplied binary64 coefficients; unique output is rounded once. Near-singular measured coefficients may still be sensitive to input uncertainty.",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-15,
+    "rationale": "Test tolerances compare rounded binary64 answers to analytical results; never apply tolerance to exact rank/zero classification. The original near-parallel decimal example allows 1e-7 relative due to input rounding."
+  },
+  "cases": [
+    {
+      "name": "1d_normal_integer",
+      "category": "normal",
+      "function": "solve_linear_1d",
+      "inputs": {
+        "a": 3.0,
+        "b": -12.0
+      },
+      "expected": {
+        "status": "unique_solution",
+        "x": 4.0
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "1d_normal_fraction",
+      "category": "normal",
+      "function": "solve_linear_1d",
+      "inputs": {
+        "a": 5.0,
+        "b": -13.0
+      },
+      "expected": {
+        "status": "unique_solution",
+        "x": 2.6
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "1d_boundary_identity",
+      "category": "boundary",
+      "function": "solve_linear_1d",
+      "inputs": {
+        "a": 0.0,
+        "b": 0.0
+      },
+      "expected": {
+        "status": "infinitely_many_solutions",
+        "x": null
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "1d_boundary_contradiction",
+      "category": "boundary",
+      "function": "solve_linear_1d",
+      "inputs": {
+        "a": 0.0,
+        "b": 5.0
+      },
+      "expected": {
+        "status": "no_solution",
+        "x": null
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "2x2_normal_unique",
+      "category": "normal",
+      "function": "solve_linear_2x2",
+      "inputs": {
+        "a11": 2.0,
+        "a12": 3.0,
+        "b1": 8.0,
+        "a21": 5.0,
+        "a22": -1.0,
+        "b2": 3.0
+      },
+      "expected": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          2.0
+        ]
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "2x2_boundary_ill_conditioned",
+      "category": "boundary",
+      "function": "solve_linear_2x2",
+      "inputs": {
+        "a11": 1.0,
+        "a12": 1.0,
+        "b1": 2.0,
+        "a21": 1.0,
+        "a22": 1.00000001,
+        "b2": 2.00000001
+      },
+      "expected": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          1.0
+        ]
+      },
+      "override_rel_tol": 1e-07,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "2x2_boundary_inconsistent",
+      "category": "boundary",
+      "function": "solve_linear_2x2",
+      "inputs": {
+        "a11": 1.0,
+        "a12": 2.0,
+        "b1": 3.0,
+        "a21": 2.0,
+        "a22": 4.0,
+        "b2": 7.0
+      },
+      "expected": {
+        "status": "inconsistent",
+        "solution": null
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "2x2_boundary_dependent",
+      "category": "boundary",
+      "function": "solve_linear_2x2",
+      "inputs": {
+        "a11": 1.0,
+        "a12": 2.0,
+        "b1": 3.0,
+        "a21": 2.0,
+        "a22": 4.0,
+        "b2": 6.0
+      },
+      "expected": {
+        "status": "dependent",
+        "solution": null
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "1d_invalid_nan",
+      "category": "invalid",
+      "function": "solve_linear_1d",
+      "inputs": {
+        "a": "NaN",
+        "b": 1.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "regression_tiny_nonzero",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "solve_linear_1d",
+      "inputs": {
+        "a": 1e-13,
+        "b": -1e-13
+      },
+      "expected": {
+        "status": "unique_solution",
+        "x": 1.0
+      }
+    },
+    {
+      "name": "regression_zero_matrix_inconsistent",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "solve_linear_2x2",
+      "inputs": {
+        "a11": 0.0,
+        "a12": 0.0,
+        "b1": 1.0,
+        "a21": 0.0,
+        "a22": 0.0,
+        "b2": 0.0
+      },
+      "expected": {
+        "status": "inconsistent",
+        "solution": null
+      }
+    },
+    {
+      "name": "regression_zero_matrix_identity",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "solve_linear_2x2",
+      "inputs": {
+        "a11": 0.0,
+        "a12": 0.0,
+        "b1": 0.0,
+        "a21": 0.0,
+        "a22": 0.0,
+        "b2": 0.0
+      },
+      "expected": {
+        "status": "dependent",
+        "solution": null
+      }
+    },
+    {
+      "name": "regression_scaled_identity",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "solve_linear_2x2",
+      "inputs": {
+        "a11": 1e-07,
+        "a12": 0.0,
+        "b1": 1e-07,
+        "a21": 0.0,
+        "a22": 1e-07,
+        "b2": 2e-07
+      },
+      "expected": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "name": "regression_large_determinant",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "function": "solve_linear_2x2",
+      "inputs": {
+        "a11": 1e+308,
+        "a12": 0.0,
+        "b1": 1e+308,
+        "a21": 0.0,
+        "a22": 1e+308,
+        "b2": 1e+308
+      },
+      "expected": {
+        "status": "unique",
+        "solution": [
+          1.0,
+          1.0
+        ],
+        "det": null
+      }
+    },
+    {
+      "name": "regression_unrepresentable_solution",
+      "category": "invalid",
+      "origin": "engineering-regression",
+      "function": "solve_linear_1d",
+      "inputs": {
+        "a": 1e-308,
+        "b": -1e+308
+      },
+      "expected_exception": "ValueError"
+    }
+  ]
+}

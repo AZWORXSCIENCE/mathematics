@@ -1,0 +1,102 @@
+{
+  "concept_id": "math.calculus.derivative-intro",
+  "floating_point_notes": "Central difference error reaches ~1.11e-11 at h=1e-5 for d/dx(sin x) at x=1, then grows to 3.71e-3 at h=1e-14 due to float64 subtractive cancellation.",
+  "tolerance_policy": {
+    "rel_tol": 1e-09,
+    "abs_tol": 1e-10,
+    "rationale": "Central difference with h=1e-5 incurs O(h^2)~1e-10 truncation error plus O(eps/h)~2e-11 rounding error."
+  },
+  "cases": [
+    {
+      "name": "poly_cubic_at_2",
+      "category": "normal",
+      "expression": "x^3 - 2x^2 + 5x - 7",
+      "x": 2.0,
+      "h": 1e-05,
+      "expected": 9.0,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "sin_at_1",
+      "category": "normal",
+      "expression": "sin(x)",
+      "x": 1.0,
+      "h": 1e-05,
+      "expected": 0.5403023058681398,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "product_sin_exp_at_1",
+      "category": "normal",
+      "expression": "sin(x)*exp(x)",
+      "x": 1.0,
+      "h": 1e-05,
+      "expected": 3.7560492270947266,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "quotient_at_3",
+      "category": "normal",
+      "expression": "(x^2+1)/(x-1)",
+      "x": 3.0,
+      "h": 1e-05,
+      "expected": 0.5,
+      "origin": "gemini-research"
+    },
+    {
+      "name": "boundary_cusp_abs_x",
+      "category": "boundary",
+      "expression": "abs(x)",
+      "x": 0.0,
+      "expected_one_sided": {
+        "left": -1.0,
+        "right": 1.0,
+        "smooth_consistent": false
+      },
+      "origin": "gemini-research"
+    },
+    {
+      "name": "invalid_nonpositive_h",
+      "category": "invalid",
+      "function": "central_diff",
+      "inputs": {
+        "x": 1.0,
+        "h": 0.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "gemini-research"
+    },
+    {
+      "name": "regression_step_not_representable",
+      "category": "invalid",
+      "origin": "engineering-regression",
+      "function": "central_diff",
+      "inputs": {
+        "x": 1e+20,
+        "h": 1e-05
+      },
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "regression_nonfinite_sample",
+      "category": "invalid",
+      "origin": "engineering-regression",
+      "function": "central_diff",
+      "callback": "nonfinite",
+      "inputs": {
+        "x": 1.0,
+        "h": 1e-05
+      },
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "regression_constant_derivative",
+      "category": "boundary",
+      "origin": "engineering-regression",
+      "expression": "constant",
+      "x": 2.0,
+      "h": 1e-05,
+      "expected": 0.0
+    }
+  ]
+}
